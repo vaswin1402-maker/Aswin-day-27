@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Filter List</title>
+</head>
+<body>
+
+  <!-- Textbox -->
+  <input type="text" id="searchBox" placeholder="Type to search..." />
+
+  <!-- List -->
+  <ul id="ul1">
+    <li>IFB</li>
+    <li>Whirlpool</li>
+    <li>Samsung</li>
+  </ul>
+
+  <script>
+    let input = document.getElementById("searchBox");
+
+    input.addEventListener("input", function () {
+      let filter = input.value.toLowerCase();
+      let items = document.querySelectorAll("#ul1 li");
+
+      items.forEach(function (item) {
+        let text = item.innerText.toLowerCase();
+
+        if (text.includes(filter)) {
+          item.style.display = "list-item"; // show
+        } else {
+          item.style.display = "none"; // hide
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
